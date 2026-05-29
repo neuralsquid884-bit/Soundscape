@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0d14">
+    <title>SoundScape | Pro Audio Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash" aria-hidden="false">
+        <div class="splash-container">
+            <div class="logo-pulse" aria-hidden="true">
+                <div class="logo-ring"></div>
+                <div class="logo-icon">🌟</div>
+            </div>
+            <h1>SoundScape</h1>
+            <div class="progress-track" aria-label="Loading progress">
+                <div class="progress-fill" id="splash-progress"></div>
+            </div>
+            <span id="splash-text">0%</span>
+            
+            <div class="splash-actions">
+                <button id="start-btn" class="btn-init hidden" aria-label="Initialize Audio Engine">
+                    <span class="btn-icon">⚡</span>
+                    <span class="btn-text">Initialize Audio</span>
+                </button>
+                <p class="app-desc">Transform your music and microphone input into mesmerizing, real-time visual patterns. Upload audio or enable live capture to experience sound as immersive art.</p>
+            </div>
+            
+            <p class="tagline">Where sound becomes sight</p>
+        </div>
+    </div>
+
+    <!-- Canvas Layer -->
+    <canvas id="visualizer" aria-label="Audio Visualization"></canvas>
+
+    <!-- Drag & Drop Overlay -->
+    <div id="drop-indicator" aria-hidden="true">
+        <div class="drop-content">
+            <span class="drop-icon">📂</span>
+            <p>Drop Audio File Here</p>
+        </div>
+    </div>
+
+    <!-- UI Control Panel -->    <div id="ui-panel" class="glass-panel" role="toolbar" aria-label="Audio Controls">
+        <div class="panel-header">
+            <span class="brand">SoundScape</span>
+            <div class="panel-controls">
+                <button id="theme-btn" class="icon-btn" aria-label="Toggle Light/Dark Theme">🌙</button>
+                <button id="fs-btn" class="icon-btn" aria-label="Toggle Fullscreen">⛶</button>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="transport-bar">
+                <button id="play-btn" class="icon-btn player-btn disabled" aria-label="Play" disabled>▶️</button>
+                <div class="progress-container">
+                    <input type="range" id="seek-slider" class="progress-slider" min="0" max="100" value="0" step="0.1" disabled aria-label="Seek">
+                    <div class="time-display">
+                        <span id="current-time" aria-live="polite">0:00</span>
+                        <span class="divider">/</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+                <button id="loop-btn" class="icon-btn player-btn disabled" aria-label="Toggle Loop" disabled>🔁</button>
+            </div>
+
+            <div class="control-row">
+                <button id="mute-btn" class="icon-btn player-btn disabled" aria-label="Toggle Mute" disabled>🔊</button>
+                <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="1" disabled aria-label="Volume">
+                <div class="mode-toggle">
+                    <button id="mic-btn" class="pill-btn secondary" aria-pressed="false">🎤 Live Mic</button>
+                    <button id="reset-btn" class="pill-btn tertiary disabled" aria-label="Terminate & Reset" disabled>⏹ Stop</button>
+                </div>
+            </div>
+
+            <div class="file-row">
+                <label for="file-input" class="pill-btn primary" id="file-label">📁 Load Audio</label>
+                <input type="file" id="file-input" accept="audio/*" hidden>
+                <span class="file-status" id="file-name" aria-live="polite">No file loaded</span>
+            </div>
+
+            <div class="tweak-row">
+                <div class="slider-group">
+                    <label for="sens-slider">Sensitivity</label>
+                    <input type="range" id="sens-slider" min="0.5" max="3.0" step="0.1" value="1.2">
+                </div>
+                <div class="slider-group">
+                    <label for="trail-slider">Trail Persistence</label>
+                    <input type="range" id="trail-slider" min="0.02" max="0.30" step="0.01" value="0.08">
+                </div>
+            </div>
+
+            <div class="status-bar" id="status" role="status" aria-live="assertive">Ready • Select an input source</div>        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
